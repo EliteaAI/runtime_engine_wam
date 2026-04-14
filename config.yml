@@ -1,0 +1,11 @@
+base_path: /data/litellm
+litellm_packages:
+- openai<1.100.0
+- google-cloud-aiplatform==1.122.0
+- litellm[proxy,extra_proxy]==1.79.0
+
+server_root_path: /llm
+litellm_master_key: null
+database_url: null
+
+log_request_response_data: false
