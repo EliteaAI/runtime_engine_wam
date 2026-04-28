@@ -60,8 +60,11 @@ class RequestThread(threading.Thread):  # pylint: disable=R0903
                     file_info[1] = io.BytesIO(file_info[1])
                     file_info = tuple(file_info)
             #
+            additional_headers = self.interface_config.get("wam_additional_headers", {})
+            #
             token_response = requests.post(
                 self.interface_config.get("wam_auth_endpoint"),
+                headers=additional_headers,
                 data={
                     "userid": self.interface_config.get("wam_userid"),
                     "password": self.interface_config.get("wam_password"),
@@ -81,6 +84,7 @@ class RequestThread(threading.Thread):  # pylint: disable=R0903
             cookie_obj.load(wam_token)
             #
             request["headers"]["Cookie"] = cookie_obj.output(header="", attrs="", sep=";").strip()
+            request["headers"].update(additional_headers)
             #
             request["params"]["api-version"] = self.interface_config.get("wam_api_version")
             #
