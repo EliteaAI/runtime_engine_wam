@@ -86,6 +86,7 @@ class RequestThread(threading.Thread):  # pylint: disable=R0903
             request["headers"]["Cookie"] = cookie_obj.output(header="", attrs="", sep=";").strip()
             request["headers"].update(additional_headers)
             #
+            request["params"] = dict(request["params"])  # incoming params are immutable
             request["params"]["api-version"] = self.interface_config.get("wam_api_version")
             #
             target_url = "/".join([
